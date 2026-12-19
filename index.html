@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduPrime — School Management System</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ===================== SIDEBAR ===================== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">🎓</div>
+    <div class="logo-text">
+      <!-- <h2>EduPrime</h2> -->
+       <h2>Alam's Education System Islam Abad</h2>
+      <span>School Management</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Main Menu</div>
+
+    <div class="nav-item active" data-page="dashboard">
+      <span class="icon">🏠</span>
+      <span class="label">Dashboard</span>
+    </div>
+    <div class="nav-item" data-page="students">
+      <span class="icon">🧑‍🎓</span>
+      <span class="label">Students</span>
+      <span class="nav-badge">8</span>
+    </div>
+    <div class="nav-item" data-page="teachers">
+      <span class="icon">👨‍🏫</span>
+      <span class="label">Teachers</span>
+    </div>
+    <div class="nav-item" data-page="classes">
+      <span class="icon">🏫</span>
+      <span class="label">Classes</span>
+    </div>
+
+    <div class="nav-section-label" style="margin-top:8px">Academic</div>
+
+    <div class="nav-item" data-page="attendance">
+      <span class="icon">📊</span>
+      <span class="label">Attendance</span>
+    </div>
+    <div class="nav-item" data-page="schedule">
+      <span class="icon">📅</span>
+      <span class="label">Schedule</span>
+    </div>
+    <div class="nav-item" data-page="announcements">
+      <span class="icon">📢</span>
+      <span class="label">Announcements</span>
+      <span class="nav-badge">5</span>
+    </div>
+
+    <div class="nav-section-label" style="margin-top:8px">Administration</div>
+
+    <div class="nav-item" data-page="finance">
+      <span class="icon">💰</span>
+      <span class="label">Finance</span>
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="user-avatar">P</div>
+      <div class="user-info">
+        <h4>Principal : M.Salman Alam</h4>
+        <p>Administrator</p>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ===================== TOPBAR ===================== -->
+<header class="topbar">
+  <div class="topbar-left">
+    <div>
+      <h1 id="page-title">Dashboard</h1>
+      <div class="breadcrumb" id="breadcrumb">Home / Dashboard</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="icon-btn" onclick="showToast('No new messages','info')" title="Messages">✉️</div>
+    <div class="icon-btn" onclick="showToast('5 new announcements!','info')" title="Notifications">
+      🔔<span class="notif-dot"></span>
+    </div>
+    <div class="icon-btn" onclick="showToast('Settings coming soon!','info')" title="Settings">⚙️</div>
+  </div>
+</header>
+
+<!-- ===================== MAIN CONTENT ===================== -->
+<main class="main">
+
+  <!-- ======== DASHBOARD ======== -->
+  <section class="page active" id="page-dashboard">
+
+    <!-- Stat Cards -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">🧑‍🎓</div>
+        <div class="stat-info">
+          <h3 id="cnt-students">0</h3>
+          <p>Active Students</p>
+          <div class="stat-change">↑ 3 this month</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">👨‍🏫</div>
+        <div class="stat-info">
+          <h3 id="cnt-teachers">0</h3>
+          <p>Total Teachers</p>
+          <div class="stat-change">↑ 1 new</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🏫</div>
+        <div class="stat-info">
+          <h3 id="cnt-classes">0</h3>
+          <p>Active Classes</p>
+          <div class="stat-change">All running</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⚠️</div>
+        <div class="stat-info">
+          <h3 id="cnt-pending">0</h3>
+          <p>Fee Pending</p>
+          <div class="stat-change" style="color:var(--red)">↑ Needs attention</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="charts-row">
+      <div class="chart-card">
+        <h3>📊 Shahab ud din</h3>
+        <div class="bar-chart" id="bar-chart"></div>
+      </div>
+      <div class="chart-card">
+        <h3>🎯 Fee Collection Overview</h3>
+        <div class="donut-wrap" id="donut-wrap"></div>
+      </div>
+    </div>
+
+    <!-- Recent Students -->
+    <div class="section-header">
+      <h2>Recent Students</h2>
+      <button class="btn btn-outline" onclick="navigate('students')">View All →</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Class</th>
+            <th>Status</th>
+            <th>Fee</th>
+            <th>GPA</th>
+          </tr>
+        </thead>
+        <tbody id="recent-students"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ======== STUDENTS ======== -->
+  <section class="page" id="page-students">
+    <div class="table-wrap">
+      <div class="table-toolbar">
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" placeholder="Search students…" oninput="onStudentSearch(event)"/>
+        </div>
+        <button class="btn btn-primary" onclick="addStudent()">＋ Add Student</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Student</th><th>Class</th><th>Gender</th><th>Parent</th>
+            <th>Phone</th><th>GPA</th><th>Status</th><th>Fee</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="students-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ======== TEACHERS ======== -->
+  <section class="page" id="page-teachers">
+    <div class="table-wrap">
+      <div class="table-toolbar">
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" placeholder="Search teachers…" oninput="onTeacherSearch(event)"/>
+        </div>
+        <button class="btn btn-primary" onclick="addTeacher()">＋ Add Teacher</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Teacher</th><th>Subject</th><th>Classes</th><th>Experience</th><th>Status</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="teachers-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ======== CLASSES ======== -->
+  <section class="page" id="page-classes">
+    <div class="section-header">
+      <h2>All Classes</h2>
+      <button class="btn btn-primary" onclick="showToast('Class form coming soon!','info')">＋ Add Class</button>
+    </div>
+    <div class="cards-grid" id="classes-grid"></div>
+  </section>
+
+  <!-- ======== ATTENDANCE ======== -->
+  <section class="page" id="page-attendance">
+    <div class="section-header">
+      <h2>Attendance Overview — This Week</h2>
+      <button class="btn btn-outline" onclick="showToast('Report exported!','success')">📥 Export</button>
+    </div>
+    <div class="chart-card" style="margin-bottom:24px">
+      <h3>📊 Daily Attendance (Total: 192 Students)</h3>
+      <div class="bar-chart" id="att-bar" style="height:200px;margin-top:16px"></div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-info"><h3>92%</h3><p>Avg Attendance Rate</p></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">❌</div>
+        <div class="stat-info"><h3>8%</h3><p>Avg Absence Rate</p></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⭐</div>
+        <div class="stat-info"><h3>190</h3><p>Best Day (Wednesday)</p></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📉</div>
+        <div class="stat-info"><h3>172</h3><p>Lowest Day (Friday)</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== SCHEDULE ======== -->
+  <section class="page" id="page-schedule">
+    <div class="section-header">
+      <h2>Weekly Timetable — Class 10-A</h2>
+      <button class="btn btn-outline" onclick="showToast('Timetable printed!','success')">🖨️ Print</button>
+    </div>
+    <div class="schedule-grid" id="schedule-grid"></div>
+  </section>
+
+  <!-- ======== ANNOUNCEMENTS ======== -->
+  <section class="page" id="page-announcements">
+    <div class="section-header">
+      <h2>School Announcements</h2>
+      <button class="btn btn-primary" onclick="showToast('Announcement posted!','success')">＋ Post New</button>
+    </div>
+    <div class="announce-list" id="announce-list"></div>
+  </section>
+
+  <!-- ======== FINANCE ======== -->
+  <section class="page" id="page-finance">
+    <div class="finance-row">
+      <div class="finance-tile" style="animation-delay:.05s">
+        <div class="icon-big">💼</div>
+        <div class="amount" id="fin-total">—</div>
+        <div class="label">Total Fees Expected</div>
+      </div>
+      <div class="finance-tile" style="animation-delay:.10s">
+        <div class="icon-big">✅</div>
+        <div class="amount" id="fin-collected" style="color:var(--green)">—</div>
+        <div class="label">Collected</div>
+      </div>
+      <div class="finance-tile" style="animation-delay:.15s">
+        <div class="icon-big">⚠️</div>
+        <div class="amount" id="fin-pending" style="color:var(--red)">—</div>
+        <div class="label">Pending</div>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <h2>Fee Transactions</h2>
+      <button class="btn btn-amber" onclick="showToast('Report exported!','success')">📥 Export Report</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Student</th><th>Class</th><th>Amount</th><th>Date</th><th>Type</th><th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="finance-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== MODAL ===================== -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <h3 id="modal-title">Modal</h3>
+    <div id="modal-body"></div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" id="modal-save">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TOASTS ===================== -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script src="app.js"></script>
+</body>
+</html>
